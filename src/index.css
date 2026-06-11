@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ── "Heritage Almanac" theme ─────────────────────────────────────────────
+   Warm parchment ground, ink-brown text, kumkumam vermilion accent, turmeric
+   gold secondary, and a graded generation-ring scale (sand → terracotta → umber). */
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: "Noto Serif Tamil", "Noto Sans Tamil", serif;
+
+  --color-parchment: #f6efe2;
+  --color-surface: #fbf6ea;
+  --color-ink: #2a211a;
+  --color-ink-soft: #6f6253;
+  --color-ink-faint: #b3a489;
+  --color-line: #e2d5bf;
+
+  --color-vermilion: #b23a23;
+  --color-vermilion-deep: #8f2c18;
+  --color-brass: #b08428;
+  --color-brass-soft: #d8b35a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* layered parchment atmosphere: soft warm glows + a faint grain */
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, rgba(216, 179, 90, 0.1), transparent 60%),
+    radial-gradient(90% 70% at 85% 110%, rgba(178, 58, 35, 0.07), transparent 55%);
+}
+
+/* fine paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-tamil {
+  font-family: var(--font-tamil);
+}
+
+/* animated path draw */
+@keyframes draw-path {
+  from {
+    stroke-dashoffset: var(--len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* gentle node entrance */
+@keyframes node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* slow rotating halo behind the ego */
+@keyframes ego-halo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ring-label {
+  fill: var(--color-ink-soft);
+  font-family: var(--font-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: rgba(178, 58, 35, 0.18);
+}
+
+/* custom scrollbar for the detail panel */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 99px;
+}
+
+/* Side panels: desktop = slide-in from edge (unchanged); mobile (<sm) = bottom
+   sheet that slides up. data-open drives the open/closed transform. */
+.panel-slide-r,
+.panel-slide-l {
+  will-change: transform;
+}
+.panel-slide-r {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(105%);
+}
+.panel-slide-r[data-open="true"] {
+  transform: translateX(0);
+}
+.panel-slide-l {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-110%);
+}
+.panel-slide-l[data-open="true"] {
+  transform: translateX(0);
+}
+@media (max-width: 639px) {
+  .panel-slide-r,
+  .panel-slide-l {
+    transform: translateY(105%);
+  }
+  .panel-slide-r[data-open="true"],
+  .panel-slide-l[data-open="true"] {
+    transform: translateY(0);
+  }
+}
